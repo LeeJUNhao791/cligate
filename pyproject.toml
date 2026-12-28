@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cligate"
+version = "0.1.0rc1"
+description = "Offline, strictly read-only, zero-dependency static gate auditing CLI tools for AI-agent readiness: interactive TTY deadlocks, non-TTY stdout pollution, code-to-doc flag/subcommand drift, and --help token budget bloat."
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "LeeJUNhao791"}]
+keywords = [
+  "ai-agents",
+  "cli",
+  "static-analysis",
+  "agent-readiness",
+  "tty",
+  "argparse",
+  "click",
+  "typer",
+  "drift-detection",
+  "devsecops",
+]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/LeeJUNhao791/cligate"
+Repository = "https://github.com/LeeJUNhao791/cligate"
+Issues = "https://github.com/LeeJUNhao791/cligate/issues"
+Changelog = "https://github.com/LeeJUNhao791/cligate/blob/main/CHANGELOG.md"
+
+[project.scripts]
+cligate = "cligate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

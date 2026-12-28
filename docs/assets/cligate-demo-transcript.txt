@@ -1,0 +1,25 @@
+=== cligate offline AI-agent CLI readiness gate demo ===
+
+[1/3] cligate scan examples/agent-hostile-cli --out <new-dir> (15.35 ms)
+      Result          : FAIL (exit 1) | flags=3 cmds=2 help_tokens=3,215/1,500 | blocking=15/16
+      Rule counts     : {"CL101": 2, "CL102": 1, "CL201": 4, "CL202": 1, "CL301": 5, "CL302": 1, "CL401": 1, "CL402": 1}
+      - CL402 [LOW] (missing_exit_code_contract) exit-codes @ AGENTS.md:1
+      - CL301 [HIGH] (doc_flag_hallucination_drift) --non-interactive @ AGENTS.md:6
+      - CL301 [HIGH] (doc_flag_hallucination_drift) --token @ AGENTS.md:6
+      - CL301 [HIGH] (doc_flag_hallucination_drift) --auto-approve @ README.md:9
+      - CL301 [HIGH] (doc_flag_hallucination_drift) --output-json @ README.md:9
+      - CL301 [HIGH] (doc_flag_hallucination_drift) --no-color @ README.md:12
+      - CL302 [HIGH] (doc_subcommand_hallucination_drift) shipctl rollback @ README.md:12
+      - CL401 [MEDIUM] (help_token_budget_bloat) --help @ src/shipctl/cli.py:35
+      - CL202 [MEDIUM] (missing_structured_output_contract) shipctl @ src/shipctl/cli.py:50
+      - CL101 [HIGH] (interactive_tty_prompt_deadlock) input() @ src/shipctl/cli.py:83
+      ... (6 additional findings in full report)
+      Reports written : report.html, report.json, report.md (create-only, redacted, zero-script CSP HTML)
+
+[2/3] cligate scan examples/agent-ready-cli (25.48 ms)
+      Result          : PASS (exit 0) | flags=7 cmds=2 help_tokens=124/1,500 | findings=0
+
+[3/3] cligate scan examples/agent-ready-cli --out <existing-dir>
+      Result          : ERROR (exit 2) | E_OUTPUT_EXISTS -- create-only guard refused existing directory
+
+Total offline scan time: 40.83 ms (synthetic offline CLI fixtures, pure Python 3.11+ stdlib, zero runtime deps, zero target execution)

@@ -1,0 +1,7 @@
+[project]
+name = "readyctl"
+version = "0.1.0"
+description = "Synthetic AI-agent-ready CLI fixture for cligate offline demo."
+
+[project.scripts]
+readyctl = "readyctl.cli:main"

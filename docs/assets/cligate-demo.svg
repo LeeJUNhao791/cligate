@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="cligate catches interactive TTY deadlocks, non-TTY stdout pollution, missing --json contracts, doc flag and subcommand drift, and --help token bloat vs agent-ready CLI pass">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#111933"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="accentRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="440" rx="16" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="957" height="437" rx="15" fill="none" stroke="#253252" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="48" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700">cligate</text>
+  <rect x="164" y="27" width="176" height="26" rx="13" fill="#1e293b" stroke="#334155"/>
+  <text x="252" y="44" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">v0.1.0-preview.1</text>
+  <text x="36" y="76" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Offline static AI-agent readiness gate for CLI tools (TTY deadlocks, stdout pollution, doc drift, --help bloat)</text>
+
+  <!-- Left Panel: Agent-Hostile CLI -->
+  <rect x="36" y="102" width="420" height="248" rx="12" fill="#0f172a" stroke="#7f1d1d" stroke-width="1.5"/>
+  <rect x="52" y="118" width="268" height="24" rx="6" fill="#450a0a"/>
+  <text x="186" y="134" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">EXAMPLES/AGENT-HOSTILE-CLI</text>
+  <text x="52" y="170" fill="#f87171" font-family="ui-monospace, Consolas, monospace" font-size="22" font-weight="700">FAIL (exit 1)</text>
+  <rect x="276" y="146" width="164" height="28" rx="8" fill="#7f1d1d"/>
+  <text x="358" y="165" text-anchor="middle" fill="#fee2e2" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">8 rules / 16 hits</text>
+  <text x="52" y="192" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="12">shipctl | 3,215 --help est. tok (15.35 ms)</text>
+
+  <rect x="52" y="210" width="388" height="12" rx="6" fill="#1e293b"/>
+  <rect x="52" y="210" width="388" height="12" rx="6" fill="url(#accentRed)"/>
+
+  <text x="52" y="244" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="11.5">CL101/102: unguarded input()/getpass + no --yes</text>
+  <text x="52" y="266" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="11.5">CL201/202: ANSI/CR/tqdm stdout + no --json</text>
+  <text x="52" y="288" fill="#fde68a" font-family="ui-monospace, Consolas, monospace" font-size="11.5">CL301/302: drifted --auto-approve &amp; rollback</text>
+  <text x="52" y="310" fill="#fde68a" font-family="ui-monospace, Consolas, monospace" font-size="11.5">CL401/402: 3,215 tok --help bloat + no exit docs</text>
+  <text x="52" y="332" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="11.5">Zero target code executed | Redacted CSP HTML</text>
+
+  <!-- Center Arrow -->
+  <polygon points="468,214 494,226 468,238" fill="#38bdf8"/>
+
+  <!-- Right Panel: Agent-Ready CLI -->
+  <rect x="504" y="102" width="420" height="248" rx="12" fill="#0f172a" stroke="#134e4a" stroke-width="1.5"/>
+  <rect x="520" y="118" width="246" height="24" rx="6" fill="#064e3b"/>
+  <text x="643" y="134" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">EXAMPLES/AGENT-READY-CLI</text>
+  <text x="520" y="170" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="22" font-weight="700">PASS (exit 0)</text>
+  <rect x="772" y="146" width="136" height="28" rx="8" fill="#065f46"/>
+  <text x="840" y="165" text-anchor="middle" fill="#ecfdf5" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">0 findings</text>
+  <text x="520" y="192" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="12">readyctl | 7 flags | 124 est. tok (25.48 ms)</text>
+
+  <rect x="520" y="210" width="388" height="12" rx="6" fill="#1e293b"/>
+  <rect x="520" y="210" width="388" height="12" rx="6" fill="url(#accentGreen)"/>
+
+  <text x="520" y="244" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="11.5">Prompts gated on --yes, --non-interactive, CI, TTY</text>
+  <text x="520" y="266" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="11.5">Progress routed to stderr + --json/--format ready</text>
+  <text x="520" y="288" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="11.5">README.md &amp; AGENTS.md flags/cmds 100% AST-verified</text>
+  <text x="520" y="310" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="11.5">Concise --help (124/1,500 tok) + exit-code table</text>
+  <text x="520" y="332" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="11.5">Python AST + JS/TS, Go (cobra), Rust (clap)</text>
+
+  <!-- Footer Metrics Strip -->
+  <rect x="36" y="370" width="888" height="46" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="56" y="398" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600">Pure Python 3.11+ stdlib</text>
+  <text x="248" y="398" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="12">|</text>
+  <text x="268" y="398" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="12">Zero deps / Static AST</text>
+  <text x="454" y="398" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="12">|</text>
+  <text x="474" y="398" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="12">CL101-CL402 Rules</text>
+  <text x="646" y="398" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="12">|</text>
+  <text x="666" y="398" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600">Exit codes: 0 / 1 / 2</text>
+</svg>

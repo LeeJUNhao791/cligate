@@ -1,0 +1,7 @@
+[project]
+name = "shipctl"
+version = "0.1.0"
+description = "Synthetic agent-hostile CLI fixture for cligate offline demo."
+
+[project.scripts]
+shipctl = "shipctl.cli:main"
